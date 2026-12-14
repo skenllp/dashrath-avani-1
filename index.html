@@ -967,8 +967,7 @@
       transform: scale(1.08) translateZ(0);
     }
 
-    /* Sangeet video has on-screen text — use contain so nothing gets cropped */
-    #chapter-sangeet .event-video-wrap video,
+    /* Wedding video has on-screen text — use contain so nothing gets cropped */
     #chapter-wedding .event-video-wrap video {
       object-fit: contain;
       background: #000;
@@ -1046,13 +1045,6 @@
     .event-body {
       flex: 1;
       min-width: 0;
-    }
-
-    .event-num {
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: var(--champagne-2);
-      text-transform: uppercase;
     }
 
     .event-title {
@@ -2184,12 +2176,6 @@
         flex: none;
       }
 
-      /* sangeet video — full-width on small phones */
-      #chapter-sangeet .event-video-wrap {
-        width: min(240px, 82vw);
-        height: min(420px, 72vw);
-      }
-
       .event-body {
         width: 100%;
         box-sizing: border-box;
@@ -2279,7 +2265,7 @@
       width: min(94vw, 980px); padding: 40px 36px; background: transparent;
       border: 0; box-shadow: none; backdrop-filter: none;
     }
-    .loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; text-align: left; }
+    .loc-grid { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: 24px; text-align: left; }
     .loc-card {
       position: relative; overflow: hidden; background: var(--glass-strong);
       border: 1px solid var(--glass-border); border-radius: 24px; padding: 28px 28px 26px 32px;
@@ -2299,20 +2285,18 @@
     .loc-addr { font-size: 14.5px; line-height: 1.7; color: var(--ink); margin-bottom: 14px; }
     .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; align-items: center; }
     .loc-actions .btn { padding: 12px 22px; font-size: 12.5px; }
-    .loc-soon { font-size: 13px; font-style: italic; color: var(--champagne-2); }
-    .loc-soon[hidden] { display: none !important; }
     .loc-map { margin-top: 24px; background: var(--glass-strong); border: 1px solid var(--glass-border);
       border-radius: 24px; padding: 14px; box-shadow: var(--shadow); }
     .loc-map-title { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--champagne-2); margin: 8px 6px 12px; text-align: left; }
     .loc-map .map-embed { height: 360px; margin-top: 0; }
     @media(max-width:760px) {
-      .loc-grid { grid-template-columns: 1fr; }
+      .loc-grid { grid-template-columns: minmax(0, 1fr); }
       #location .location-card { padding: 24px 0; }
       .loc-map .map-embed { height: 300px; }
       .loc-name { font-size: 25px; }
     }
 
-    /* Two-photo gallery: simple two-column grid */
+    /* Gallery: simple two-column grid */
     .photo-wall,
     .photo-wall-stage .photo-wall {
       columns: auto;
@@ -2325,9 +2309,12 @@
     }
     .photo-wall .photo-card { display: block; margin: 0; }
     .photo-wall .photo-card:nth-child(2) { margin-top: clamp(24px, 5vw, 70px); }
+    /* an odd last photo sits centred on its own row */
+    .photo-wall .photo-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - clamp(9px, 1.5vw, 20px)); }
     @media (max-width:520px) {
       .photo-wall, .photo-wall-stage .photo-wall { grid-template-columns: 1fr; }
       .photo-wall .photo-card:nth-child(2) { margin-top: 0; }
+      .photo-wall .photo-card:last-child:nth-child(odd) { width: 100%; }
     }
 
     /* ===== Legibility ===== */
@@ -2478,37 +2465,11 @@
 
     <!-- EVENTS — CINEMATIC CHAPTERS -->
     <section id="events" class="section">
-      <div class="eyebrow">The Celebrations</div>
-      <h2 style="font-size:clamp(30px,4.5vw,48px);color:var(--olive-dark);">Two Chapters, One Beautiful Beginning</h2>
+      <div class="eyebrow">The Celebration</div>
+      <h2 style="font-size:clamp(30px,4.5vw,48px);color:var(--olive-dark);">One Beautiful Beginning</h2>
       <div class="event-grid">
 
-        <!-- Sangeet date / time / map link are hidden until filled in EVENT_CONFIG (bottom of this file) -->
-        <div class="event-chapter" id="chapter-sangeet">
-          <div class="event-video-wrap" onclick="goFullscreen(this)">
-            <div class="video-inner">
-              <video class="event-video" src="sangeet.mp4" muted loop playsinline preload="none"></video>
-              <div class="vignette"></div>
-            </div>
-            <div class="play-badge">▶</div>
-            <span class="expand-hint">⤢ Expand</span>
-          </div>
-          <div class="event-body">
-            <div class="event-num">Chapter 01</div>
-            <h3 class="event-title serif">Sangeet Night</h3>
-            <div class="event-meta" id="sangeet-meta" hidden></div>
-            <p class="event-desc">An evening of music, dance, laughter and unforgettable memories as we celebrate the
-              beginning of our forever.</p>
-            <div class="event-venue"><b>Seagrove Villa – Mir Homestays</b><br>Beachfront Villa</div>
-            <div class="event-actions">
-              <a class="btn" id="sangeet-open-maps" target="_blank" rel="noopener" hidden>Open Maps</a>
-              <a class="btn" id="sangeet-navigate" target="_blank" rel="noopener" hidden>Navigate →</a>
-              <button class="btn solid" id="sangeet-ics" onclick="downloadICS('sangeet')" hidden>Add To Calendar
-                ⬇</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="event-chapter reverse" id="chapter-wedding">
+        <div class="event-chapter" id="chapter-wedding">
           <div class="event-video-wrap" onclick="goFullscreen(this)">
             <div class="video-inner">
               <video class="event-video" src="intro.mp4" muted loop playsinline preload="none"></video>
@@ -2518,7 +2479,6 @@
             <span class="expand-hint">⤢ Expand</span>
           </div>
           <div class="event-body">
-            <div class="event-num">Chapter 02</div>
             <h3 class="event-title serif">Wedding Ceremony</h3>
             <div class="event-meta"><span>📅 Sunday, 24 January 2027</span><span>🕙 Muhurtham 10:00 AM – 10:30 AM</span></div>
             <p class="event-desc">With the blessings of our families, we invite you to witness the sacred beginning of
@@ -2614,17 +2574,8 @@
                 </div>
               </div>
             </figure>
-            <figure class="photo-card photo-card--lg photo-tile" data-enter="left" data-speed="0.05"
-              style="--rot:-2.2deg;--nudge-y:8px;--drift-delay:1s;" onclick="openLightbox(2)">
-              <div class="photo-card__inner">
-                <div class="photo-card__paper">
-                  <img loading="lazy" decoding="async" src="gallery/gallery-03.jpg" style="object-position:50% 22%;"
-                    alt="Dashrath and Avani in matching black and white outfits">
-                </div>
-              </div>
-            </figure>
             <figure class="photo-card photo-card--md photo-tile" data-enter="right" data-speed="-0.05"
-              style="--rot:2.5deg;--nudge-y:-6px;--drift-delay:1.5s;" onclick="openLightbox(3)">
+              style="--rot:2.5deg;--nudge-y:-6px;--drift-delay:1.5s;" onclick="openLightbox(2)">
               <div class="photo-card__inner">
                 <div class="photo-card__paper">
                   <img loading="lazy" decoding="async" src="gallery/gallery-04.jpg" style="object-position:50% 30%;"
@@ -2676,21 +2627,6 @@
         <h2 style="font-size:clamp(30px,4.5vw,46px);color:var(--olive-dark);">Location</h2>
         <div class="location-card">
           <div class="loc-grid">
-
-            <div class="loc-card" id="venue-sangeet">
-              <span class="loc-badge">Sangeet Night</span>
-              <div class="loc-when" id="sangeet-loc-when">Date &amp; time to be announced</div>
-              <h3 class="loc-name serif">Seagrove Villa</h3>
-              <div class="loc-addr">Mir Homestays<br>Beachfront Villa</div>
-              <div class="loc-actions">
-                <a class="btn solid" id="sangeet-loc-nav" target="_blank" rel="noopener" hidden>🧭 Get Directions</a>
-                <a class="btn" id="sangeet-loc-open" target="_blank" rel="noopener" hidden>📍 Open in Maps</a>
-                <button class="btn" id="sangeet-loc-share" hidden>↗ Share</button>
-                <button class="btn" onclick="copyAddress('Seagrove Villa, Mir Homestays (Beachfront Villa)')">⧉ Copy</button>
-                <span class="loc-soon" id="sangeet-loc-soon">Directions will be shared soon</span>
-                <img class="venue-qr" id="sangeet-loc-qr" alt="QR Sangeet venue" loading="lazy" hidden>
-              </div>
-            </div>
 
             <div class="loc-card" id="venue-wedding">
               <span class="loc-badge">Wedding Ceremony</span>
@@ -3149,81 +3085,14 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    /* ================= EVENT CONFIG (edit here) =================
-       Sangeet date, time and map link are NOT confirmed yet, so they stay hidden.
-       When confirmed, fill them in and redeploy — the card, venue row, map buttons, QR code and
-       "Add to calendar" button appear automatically.
-         date:     'YYYY-MM-DD'   e.g. '2027-01-23'
-         start:    'HH:MM' (24h)  e.g. '18:30'
-         end:      'HH:MM' (24h)  e.g. '22:30'   (optional)
-         mapsUrl:  full Google Maps link to the venue
-    */
-    const EVENT_CONFIG = {
-      sangeet: { date: '2027-01-17', start: '17:00', end: '22:00', mapsUrl: '' }
-    };
-
     const EVENTS = {
       wedding: {
         title: 'Dashrath & Avani — Wedding Ceremony',
         desc: 'Muhurtham 10:00 AM - 10:30 AM',
         loc: 'Sree Narayana Centenary Hall, S.K. Temple Road, Calicut, Kerala',
         date: '2027-01-24', start: '10:00', end: '10:30'
-      },
-      sangeet: {
-        title: 'Dashrath & Avani — Sangeet Night',
-        desc: 'An evening of music, dance and laughter',
-        loc: 'Seagrove Villa - Mir Homestays (Beachfront Villa)',
-        get date() { return EVENT_CONFIG.sangeet.date; },
-        get start() { return EVENT_CONFIG.sangeet.start; },
-        get end() { return EVENT_CONFIG.sangeet.end; }
       }
     };
-
-    function fmtDateLong(iso) {
-      const d = new Date(iso + 'T00:00:00');
-      return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-    }
-    function fmtTime(hhmm) {
-      const [h, m] = hhmm.split(':').map(Number);
-      const ap = h >= 12 ? 'PM' : 'AM';
-      return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + ' ' + ap;
-    }
-
-    function applyEventConfig() {
-      const c = EVENT_CONFIG.sangeet;
-      const $ = (id) => document.getElementById(id);
-      const hasDate = /^\d{4}-\d{2}-\d{2}$/.test(c.date);
-      const hasTime = /^\d{1,2}:\d{2}$/.test(c.start);
-      const hasMap = /^https?:\/\//i.test(c.mapsUrl);
-
-      if (hasDate || hasTime) {
-        const meta = $('sangeet-meta');
-        const parts = [];
-        if (hasDate) parts.push('<span>📅 ' + fmtDateLong(c.date) + '</span>');
-        if (hasTime) {
-          const t = fmtTime(c.start) + (/^\d{1,2}:\d{2}$/.test(c.end) ? ' – ' + fmtTime(c.end) : '');
-          parts.push('<span>🕕 ' + t + '</span>');
-        }
-        meta.innerHTML = parts.join('');
-        meta.hidden = false;
-      }
-      if (hasDate && hasTime) $('sangeet-ics').hidden = false;
-      if (hasDate) $('sangeet-loc-when').textContent = fmtDateLong(c.date) + (hasTime ? ' · ' + fmtTime(c.start) : '');
-      if (hasMap) {
-        const nav = c.mapsUrl;
-        ['sangeet-open-maps', 'sangeet-navigate', 'sangeet-loc-open', 'sangeet-loc-nav'].forEach(id => {
-          $(id).href = nav; $(id).hidden = false;
-        });
-        const share = $('sangeet-loc-share');
-        share.onclick = () => shareLocation('Seagrove Villa — Mir Homestays', nav);
-        share.hidden = false;
-        $('sangeet-loc-soon').hidden = true;
-        const qr = $('sangeet-loc-qr');
-        qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=75-85-52&bgcolor=255-251-243&data=' + encodeURIComponent(nav);
-        qr.hidden = false;
-      }
-    }
-    applyEventConfig();
 
     /* ================= ICS CALENDAR DOWNLOAD ================= */
     function downloadICS(which) {

@@ -14,12 +14,10 @@ Static site (plain HTML/CSS/JS, no build step). Ready for Vercel.
 |---|---|
 | RSVP Google Apps Script URL | `RSVP_ENDPOINT` in `index.html` — see `GOOGLE_SHEET_SETUP.md` |
 | RSVP notification email | `NOTIFY_EMAIL` in `google-apps-script/Code.gs` |
-| Sangeet date / time / Google Maps link | `EVENT_CONFIG.sangeet` in `index.html` — they stay hidden until filled |
 | Wedding ceremony video (optional) | add e.g. `wedding.mp4` and swap the `<img class="event-photo">` in `#chapter-wedding` for a `<video class="event-video" src="wedding.mp4" muted loop playsinline>` |
 
 ## Files
 - `intro.mp4` — opening video (plays once per browser session; skip button appears after 2 s)
-- `sangeet.mp4` — Sangeet Night card video
 - `music.webm` — background music (carried over from the reference site — replace with music you have rights to use)
 - `hero-bg.jpg`, `couple-bg.jpg`, `footer-bg.jpg`, `gallery/` — couple photographs
 - `og-image.jpg` — 1200 × 630 link-preview image
